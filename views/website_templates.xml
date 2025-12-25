@@ -1,0 +1,59 @@
+<odoo>
+    <template id="student_list_template" name="Liste des Étudiants">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1>Gestion des Étudiants</h1>
+                    <a href="/student/form" class="btn btn-primary">Ajouter un Étudiant</a>
+                </div>
+                <table class="table table-hover shadow">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Moyenne</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="students" t-as="s">
+                            <tr>
+                                <td><t t-esc="s.name"/></td>
+                                <td><t t-esc="s.prenom"/></td>
+                                <td><t t-esc="s.moyenne"/></td>
+                                <td>
+                                    <a t-attf-href="/student/form/#{s.id}" class="btn btn-sm btn-warning">Modifier</a>
+                                    <a t-attf-href="/student/delete/#{s.id}" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer cet étudiant ?')">Supprimer</a>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="student_form_template" name="Formulaire Étudiant">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <h2 t-if="not student">Nouvel Étudiant</h2>
+                <h2 t-if="student">Modifier : <t t-esc="student.name"/></h2>
+                <form action="/student/save" method="post" class="mt-4 shadow p-4 bg-light">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="student_id" t-if="student" t-att-value="student.id"/>
+                    
+                    <div class="row mb-3">
+                        <div class="col"><label>Nom</label><input type="text" name="name" class="form-control" t-att-value="student.name if student else ''" required="1"/></div>
+                        <div class="col"><label>Prénom</label><input type="text" name="prenom" class="form-control" t-att-value="student.prenom if student else ''" required="1"/></div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col"><label>Note Physique</label><input type="number" step="0.01" name="note_physique" class="form-control" t-att-value="student.note_physique if student else ''"/></div>
+                        <div class="col"><label>Note Maths</label><input type="number" step="0.01" name="note_maths" class="form-control" t-att-value="student.note_maths if student else ''"/></div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Enregistrer</button>
+                    <a href="/student" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </t>
+    </template>
+</odoo>

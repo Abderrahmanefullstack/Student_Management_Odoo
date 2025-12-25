@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem id="menu_school_root"
+              name="Gestion École"
+              sequence="10"/>
+
+    <menuitem id="menu_student_applicant"
+              name="Étudiants à inscrire"
+              parent="menu_school_root"
+              action="action_student_applicant"
+              sequence="10"/>
+
+    <menuitem id="menu_student"
+              name="Etudiants"
+              parent="menu_school_root"
+              action="action_student"
+              sequence="20"/>
+
+    <menuitem id="menu_filiere"
+              name="Filieres"
+              parent="menu_school_root"
+              action="action_filiere"
+              sequence="30"/>
+
+    <menuitem id="menu_inscription"
+              name="Inscriptions"
+              parent="menu_school_root"
+              action="action_inscription"
+              sequence="40"/>
+
+</odoo>

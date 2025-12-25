@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_student_user,access_student_student_user,model_student_student,base.group_user,1,1,1,1
+access_student_filiere_user,access_student_filiere_user,model_student_filiere,base.group_user,1,1,1,1
+access_student_inscription_user,access_student_inscription_user,model_student_inscription,base.group_user,1,1,1,1
